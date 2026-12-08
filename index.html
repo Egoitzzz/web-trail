@@ -81,10 +81,10 @@ var W=[
 {f:"Test de umbral",p:"~28 km · ~600 m",d:wkd(["t","Test: 15 min calentando, 30 min parejos (RPE 8–9), marca vuelta en el min 10, 10 min vuelta a la calma"],L("Ruta S2 (12,0 km · 507 m)"))},
 {f:"Cuestas cortas y 3 pádel",p:"~14 km · ~350 m",d:wkd(["q","Cuestas 4×1 min (versión corta), recuperando andando. Si vienes pesado del pádel o dormiste menos de 6,5 h: 35 min fáciles"],["p","Pádel de liga · cuenta como sesión dura"],{0:["p","Pádel de liga 20:30 (hecho)"],2:["p","Pádel 17:30 · sustituye al gimnasio"],3:["g","Fuerza A de mantenimiento: 2 series por ejercicio (búlgara 3×8 con la misma carga), RPE ≤7"],4:["e","Aeróbico 45–50 min (8–9 km) · FC ≤155 · ondulado, sin bajadas largas"]})},
 {f:"Cuestas largas",p:"~26 km · ~700 m",d:wkd(["r","Descanso"],L("Reconocimiento de Mendikosolo (GPX, 12,3 km · ~450 m) · FC ≤155, camina las rampas, bajadas ≥4:40"),{0:["q","Cuestas 4×3 min al 8–10 % (RPE 7), recuperación 3–4 min bajando andando"],3:["e","Rodaje fácil 35–40 min · ≤150 ppm"],4:["r","Descanso (opcional: 10–15 min de gemelo y sóleo)"]})},
-{f:"Umbral en pendiente",p:"~33 km · ~850 m",d:wkd(["q","Umbral en pendiente suave 3×8 min (RPE 8), recuperación 2 min"],L("Ruta S5 (13,7 km · 656 m)"))},
+{f:"Umbral en pendiente",p:"~30 km · ~950 m",d:wkd(["q","Umbral en pendiente suave 3×8 min (RPE 7–8), recuperación 4 min bajando andando"],L("Ruta S5 (13,7 km · 656 m)"),{0:["p","Pádel chill (esfuerzo relativo 20)"],2:["r","Descanso"],3:["g","Fuerza A: búlgara 3×6 con 30 kg (RPE ≤7,5), resto 2 series, sin ejercicios nuevos"],4:["e","Rodaje fácil 30–35 min · ≤150 ppm"]})},
 {f:"Test de ritmo de carrera",p:"~30 km · ~650 m",d:wkd(["e","Rodaje 40 min y 5 rectas de 20 s"],["t","Test en el recorrido de Mendikosolo (GPX, 12,3 km): sube corriendo, camina rampas; objetivo menos de 6:00/km"])},
-{f:"Descarga",p:"22–24 km · ~400 m",d:wkd(["q","Cuestas cortas 4×1 min · semana de descarga"],["l","Tirada fácil · Ruta S7 (10,5 km · 406 m) · sube andando, baja ≥5:00"])},
-{f:"Específico",p:"~32 km · ~850 m",d:wkd(["q","Subida a esfuerzo de carrera 3×10 min con ~1 km llano entre medias"],["l","Específica · Ruta S4–8 (14,2 km · 591 m) con tramos a ritmo de carrera: segunda subida y bajada"])},
+{f:"Descarga y San Silvestre",p:"~19 km · ~300 m",d:wkd(["q","Cuestas cortas 4×1 min (versión corta) · semana de descarga"],["c","SAN SILVESTRE 6 km (50 m D+): 15 min de calentamiento y 3 rectas; ritmo vivo (RPE 8–8,5), sin esprintar. Estimado 25:30–27:00"],{3:["e","Nochebuena: descanso, o 30 min fáciles por la mañana (opcional)"],4:["r","Navidad: descanso total"]})},
+{f:"Específico y San Silvestre duatlón",p:"~28 km · ~1.100 m",d:wkd(["q","Subida a esfuerzo de carrera 3×10 min (RPE 7–8, FC 165–172) con ~1 km llano entre medias. Si vienes pesado de la San Silvestre: 2×10 min"],["l","Específica · Ruta S4–8 (14,2 km · 591 m) con tramos a ritmo de carrera: segunda subida y bajada"],{0:["e","Rodaje fácil 30–35 min · ≤150 ppm (recuperación)"],2:["g","Fuerza A moderada: búlgara 3×6 con 30 kg, RPE ≤7 (sin fallo)"],3:["c","San Silvestre duatlón (3 km correr + 8 km bici): modo chill, RPE ≤6, sin marca"],4:["r","Descanso total (1 de enero)"]})},
 {f:"Último bloque duro",p:"~28 km · ~650 m",d:wkd(["q","2×10 min a esfuerzo de carrera"],L("Ruta S9 (11,4 km · 412 m) · corta"),{2:["g","Última fuerza pesada de pierna"]})},
 {f:"Puesta a punto y carrera",p:"22–24 km · ~550 m",d:[R,["q","20 min a ritmo y 4×1 min, todo suave"],["g","Fuerza ligera: 2 series por ejercicio"],["e","Rodaje fácil 25–30 min · ≤150 ppm"],R,["c","MENDIKOSOLO · 12,7 km · 440 m · menos de 1:16:12"],["r","Descanso"]]},
 {f:"Recuperación tras Mendikosolo",p:"~18–22 km · ~400 m",d:[R,["e","Rodaje fácil 30–35 min · ≤150 ppm"],["g","Fuerza A suave: 2 series, sin pasar de RPE 7"],R,["e","Rodaje fácil 35 min · ≤150 ppm y ronda en casa"],["l","Tirada fácil 10–11 km · ~300 m · FC ≤150"],["r","Descanso (libre)"]]},
@@ -115,7 +115,7 @@ function render(){
  var h="";
  W.forEach(function(w,i){
   var s=new Date(W0.getTime()+i*7*DAY),e=new Date(s.getTime()+6*DAY);
-  h+='<details class="wk'+(i==cw?' cur':'')+'" data-w="'+i+'"'+(i==cw?' open':'')+'><summary><span class="wt">Semana '+(i+1)+' · '+w.f+'</span><span class="wr" id="r'+i+'"></span><span class="wd">'+s.getDate()+'–'+e.getDate()+' '+e.toLocaleDateString("es-ES",{month:"short"})+' · plan '+w.p+'</span><span class="wr" id="n'+i+'"></span></summary>';
+  h+='<details class="wk'+(i==cw?' cur':'')+'" data-w="'+i+'"'+(i==cw?' open':'')+'><summary><span class="wt">Semana '+(i+1)+' · '+w.f+'</span><span class="wr" id="r'+i+'"></span><span class="wd">'+s.getDate()+'–'+e.getDate()+' '+e.toLocaleDateString("es-ES",{month:"short"})+'</span><span class="wr" id="n'+i+'"></span></summary>';
   w.d.forEach(function(x,j){
    var d=new Date(s.getTime()+j*DAY),k=key(d),v=S[k]||{};
    h+='<div class="day t-'+x[0]+(k==key(t0)?' today':'')+'" data-k="'+k+'"><div class="dh"><input type="checkbox" data-k="'+k+'" data-f="done" aria-label="Hecho"'+(v.done?' checked':'')+'><div><b>'+fmt(d)+'</b><span class="tag">'+T[x[0]]+'</span><p>'+x[1]+'</p></div></div><div class="lg">'+inp(k,"km","km","number",v.km)+inp(k,"dp","D+ (m)","number",v.dp)+inp(k,"min","min","number",v.min)+inp(k,"hr","FC media","number",v.hr)+inp(k,"rpe","RPE 1–10","number",v.rpe)+'<div class="nt"><label>Notas</label><input data-k="'+k+'" data-f="nt" type="text" value="'+esc(v.nt)+'"></div></div></div>';
@@ -128,7 +128,7 @@ function render(){
 function upd(i){
  var s=new Date(W0.getTime()+i*7*DAY),km=0,dp=0,n=0,tot=0;
  for(var j=0;j<7;j++){var v=S[key(new Date(s.getTime()+j*DAY))];tot+=(W[i].d[j][0]=="r"?0:1);if(v){km+=parseFloat(v.km)||0;dp+=parseFloat(v.dp)||0;if(v.done&&W[i].d[j][0]!="r")n++}}
- document.getElementById("r"+i).innerHTML="<b>"+km.toFixed(1).replace(".",",")+" km</b> · "+Math.round(dp)+" m";
+ document.getElementById("r"+i).textContent="Est. "+W[i].p;
  document.getElementById("n"+i).textContent=n+" de "+tot+" sesiones hechas";
 }
 function save(){
